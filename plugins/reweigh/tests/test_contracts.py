@@ -68,9 +68,11 @@ class InstalledCliTests(unittest.TestCase):
             return result.returncode, result.stdout, result.stderr
 
         executable = self.installed("codex")
-        # Control: the behaviours the check rests on, so a Codex that refuses every key cannot pass it silently.
+        # Control: a refusal must mean a wrong value, and the MCP canary table must accept a right-type value, so a Codex
+        # that refuses every key, or one that refuses a renamed MCP table, fails here.
         environment = {"PATH": os.environ["PATH"], "HOME": str(self.root), "CODEX_HOME": str(self.root)}
-        for arguments, status in ((["-c", "web_search=1"], 1), (["-c", "reweigh_no_such_key=1"], 0),
+        table = [*preflight.CANARIES["mcp_servers.enabled"][:3], "mcp_servers.reweigh-canary.enabled=false"]
+        for arguments, status in ((["-c", "web_search=1"], 1), (table, 0),
                                   (["--disable", "reweigh_no_such_feature"], 1)):
             with self.subTest(control=arguments):
                 code, _, _ = asyncio.run(runner([executable, *arguments, "features", "list"], None, self.root,
