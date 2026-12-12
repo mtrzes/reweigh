@@ -359,7 +359,8 @@ RESTRICTION_LOST = ("{name} no longer accepts {setting}, which the bridge passes
                     "not started; update reweigh or check {name}'s release notes.")
 UNVERIFIED = "{name}'s restrictions could not be checked before the start ({reason}); the peer ran unchecked."
 CODEX_FEATURE_PURPOSE = "keep the peer from using that feature"
-# Codex keys whose wrong-type value Codex refuses while it knows the key, and accepts silently once it does not.
+# Codex keys whose wrong-type value Codex refuses while it knows the key; older Codex accepts it silently once it does
+# not, and newer releases, such as 0.177.1, refuse an unknown key outright.
 # web_search is a restriction too: without it, Codex's default or a system configuration could choose live search.
 CODEX_RESTRICTION_KEYS = {
     "shell_environment_policy.inherit": "keep the peer's commands to the core environment",

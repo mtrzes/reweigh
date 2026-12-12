@@ -1,6 +1,7 @@
 """Check, before a Codex peer starts, that Codex still honours every name the bridge's command depends on.
 
-Codex accepts an unknown `-c` key silently, so a renamed key would drop a restriction without a sound. The check runs
+Older Codex accepts an unknown `-c` key silently, so a renamed key would drop a restriction without a sound; newer
+releases, such as 0.177.1, refuse it, and the command's own options then fail the first probe. The check runs
 Codex in an empty temporary home with only PATH and HOME set, through the consultation's own guarded runner, and
 never changes the command. A lost restriction raises BridgeError; a check that cannot reach a verdict warns, and the
 peer starts. Claude Code is checked by test_contracts in the release run, by hand.
@@ -20,7 +21,8 @@ CHECK_SECONDS = 20
 # Codex exits 2 for an unknown option or value and 1 for configuration it cannot load; any other status, such as a
 # signal, says nothing about the names.
 REJECTED = (1, 2)
-# Wrong-type values: Codex refuses each while it knows the key, and accepts it silently once it does not.
+# Wrong-type values: Codex refuses each while it knows the key; a Codex that accepts unknown keys accepts it silently
+# once it does not.
 CANARIES = {"mcp_servers.enabled": ("-c", 'mcp_servers.reweigh-canary={command="/usr/bin/true"}',
                                     "-c", "mcp_servers.reweigh-canary.enabled=1")}
 
