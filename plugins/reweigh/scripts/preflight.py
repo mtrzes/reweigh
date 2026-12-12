@@ -21,8 +21,7 @@ CHECK_SECONDS = 20
 # Codex exits 2 for an unknown option or value and 1 for configuration it cannot load; any other status, such as a
 # signal, says nothing about the names.
 REJECTED = (1, 2)
-# Wrong-type values: Codex refuses each while it knows the key; a Codex that accepts unknown keys accepts it silently
-# once it does not.
+# Wrong-type values: Codex refuses each while it knows the key.
 CANARIES = {"mcp_servers.enabled": ("-c", 'mcp_servers.reweigh-canary={command="/usr/bin/true"}',
                                     "-c", "mcp_servers.reweigh-canary.enabled=1")}
 
